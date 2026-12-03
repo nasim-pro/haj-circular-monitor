@@ -7,7 +7,7 @@ Daily monitors that send WhatsApp alerts for:
 
 ## Requirements
 
-- Node.js 18+
+- Node.js 20+
 - A WhatsApp account linked to the device that runs the monitor
 
 ## Setup

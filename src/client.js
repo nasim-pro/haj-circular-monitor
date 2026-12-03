@@ -1,5 +1,6 @@
 import makeWASocket, {
     DisconnectReason,
+    fetchLatestBaileysVersion,
     useMultiFileAuthState
 } from '@whiskeysockets/baileys';
 import { Boom } from '@hapi/boom';
@@ -59,8 +60,27 @@ function connect() {
                     path.resolve('src/auth')
                 );
 
+            /*
+             * WhatsApp Web changes frequently. Ask Baileys for the
+             * current web version instead of relying on the version
+             * bundled with the library, which can become stale and
+             * cause the registration handshake to fail.
+             */
+            let version;
+
+            try {
+                ({ version } = await fetchLatestBaileysVersion());
+            } catch (error) {
+                console.warn(
+                    `[${new Date().toISOString()}] Could not fetch the latest WhatsApp Web version; ` +
+                    `using the Baileys default.`,
+                    error?.message || error
+                );
+            }
+
             sock = makeWASocket({
                 auth: state,
+                ...(version ? { version } : {}),
                 defaultQueryTimeoutMs: undefined,
             });
 
