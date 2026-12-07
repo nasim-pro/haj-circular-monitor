@@ -8,6 +8,7 @@ import {
     buildCircularMessage
 } from "./notifier.js";
 import { checkMpublpNotifications } from "./mpublpMonitor.js";
+import { checkUppscNotifications } from "./uppscMonitor.js";
 
 function circularKey(circular) {
     return `${circular.number}|${circular.date}|${circular.pdfUrl}`;
@@ -186,6 +187,10 @@ async function main() {
         {
             name: "MP UBLP exam notifications",
             run: checkMpublpNotifications
+        },
+        {
+            name: "UPPSC notifications",
+            run: checkUppscNotifications
         }
     ];
 

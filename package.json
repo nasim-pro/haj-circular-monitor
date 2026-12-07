@@ -2,7 +2,7 @@
   "name": "haj-circular-monitor",
   "version": "1.0.0",
   "private": true,
-  "description": "Daily Haj Committee of India circular monitor with WhatsApp notifications",
+  "description": "Daily Haj Committee, MP UBLP and UPPSC notification monitors with WhatsApp alerts",
   "main": "src/index.js",
   "scripts": {
     "check": "node src/index.js",
