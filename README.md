@@ -1,9 +1,10 @@
-# Haj & MP UBLP Alerts
+# Haj, MP UBLP & UPPSC Alerts
 
 Daily monitors that send WhatsApp alerts for:
 
 - New Haj Committee of India circulars (2026+)
 - New MP UBLP university exam/admission notifications (2026+)
+- New Uttar Pradesh Public Service Commission (UPPSC) notifications (2026+)
 
 ## Requirements
 
@@ -47,6 +48,7 @@ Seen items are stored in `data/`:
 
 - `last-circular.json`
 - `last-mpublp-notification.json`
+- `last-uppsc-notification.json`
 
 These files are ignored by git.
 
