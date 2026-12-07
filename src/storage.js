@@ -11,6 +11,10 @@ const MPUBLP_STATE_FILE = path.join(
     DATA_DIR,
     "last-mpublp-notification.json"
 );
+const UPPSC_STATE_FILE = path.join(
+    DATA_DIR,
+    "last-uppsc-notification.json"
+);
 
 async function readJsonState(filePath, fileName) {
     try {
@@ -75,4 +79,15 @@ export async function readLastMpublpNotification() {
 
 export async function saveLastMpublpNotification(notification) {
     return saveJsonState(MPUBLP_STATE_FILE, notification);
+}
+
+export async function readLastUppscNotification() {
+    return readJsonState(
+        UPPSC_STATE_FILE,
+        "last-uppsc-notification.json"
+    );
+}
+
+export async function saveLastUppscNotification(notification) {
+    return saveJsonState(UPPSC_STATE_FILE, notification);
 }
