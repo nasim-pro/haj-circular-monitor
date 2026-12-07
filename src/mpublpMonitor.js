@@ -77,14 +77,14 @@ export async function checkMpublpNotifications() {
 
     if (newNotifications.length === 0) {
         console.log(
-            `[${new Date().toISOString()}] No new MP UBLP exam notifications.`
+            `[${new Date().toISOString()}] No new MPU BLP exam notifications.`
         );
 
         return;
     }
 
     console.log(
-        `[${new Date().toISOString()}] Found ${newNotifications.length} new MP UBLP exam notification(s): ` +
+        `[${new Date().toISOString()}] Found ${newNotifications.length} new MPU BLP exam notification(s): ` +
         newNotifications
             .map((notification) => `"${notification.title}"`)
             .join(", ")
